@@ -51,8 +51,7 @@ const nextConfig: NextConfig = {
       { source: "/blog/non-technical-founder-guide-to-hiring-a-developer", destination: "/blog/non-technical-founder-hiring-developer", permanent: true },
       { source: "/blog/true-cost-of-a-freelancer-vs-a-company", destination: "/blog/true-cost-freelancer-vs-company", permanent: true },
       { source: "/blog/outsourcing-your-project-to-a-remote-it-company", destination: "/blog/outsourcing-remote-it-company", permanent: true },
-      // Case-variant of a real path found reachable only as a hard 404 - redirect to the canonical lowercase URL.
-      { source: "/About", destination: "/about", permanent: true },
+      // "/About" -> "/about" is handled in proxy.ts: Next.js matches redirect sources case-insensitively, so a rule here looped /about forever.
     ];
   },
 };
