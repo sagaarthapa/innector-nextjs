@@ -547,6 +547,22 @@ html.mxd-gravity-flat .mxd-gravity-section .object p {
     font-size: min(5rem, calc((100vw - 6rem) / 6.9));
   }
 }
+/* Laptops: the template sizes h1.medium at a fixed 12rem from 1200px up, whatever the window height. The Managed IT
+   and Services hero titles wrap to ~6 lines at that size (~790px tall), but a laptop browser window is only ~600-730px
+   tall and the hero is exactly one screen high (100svh) with the title pinned to its bottom - so the first lines were
+   pushed up behind the logo and breadcrumbs (measured overlapping at 1280x600 through 1536x730). Capping the size by
+   window height keeps the whole title inside the screen; on windows taller than ~960px 12.5vh is above 12rem, so the
+   template's size is unchanged there. Each breakpoint keeps the template's own maximum (8.5rem on tablets). */
+@media only screen and (min-width: 768px) {
+  body h1.medium {
+    font-size: min(8.5rem, 12.5vh);
+  }
+}
+@media only screen and (min-width: 1200px) {
+  body h1.medium {
+    font-size: min(12rem, 12.5vh);
+  }
+}
 @media only screen and (max-width: 767px) {
   body h1.small {
     font-size: min(5rem, calc((100vw - 6rem) / 5.8)); /* "transforming" (About hero) */
