@@ -563,6 +563,18 @@ html.mxd-gravity-flat .mxd-gravity-section .object p {
     font-size: min(12rem, 12.5vh);
   }
 }
+/* Same issue on the About hero (h1.small, centred between the breadcrumb row and the social-links row): on a short
+   laptop window (~560-600px tall) its 4 lines touched or overlapped both rows. Same fix; unchanged from ~700px up. */
+@media only screen and (min-width: 768px) {
+  body h1.small {
+    font-size: min(7.5rem, 14vh);
+  }
+}
+@media only screen and (min-width: 1200px) {
+  body h1.small {
+    font-size: min(9.5rem, 14vh);
+  }
+}
 @media only screen and (max-width: 767px) {
   body h1.small {
     font-size: min(5rem, calc((100vw - 6rem) / 5.8)); /* "transforming" (About hero) */
